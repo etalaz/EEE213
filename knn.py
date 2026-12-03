@@ -30,13 +30,14 @@ def knn(k):
 
 
 # Choose k by 5-fold cross-validation inside the training rows only
+# KFold without shuffling: folds follow the file order, so no random seed is involved
 ks = [1, 2, 3, 5, 7, 10, 15, 20, 30, 50]
 cv_mae = []
 for k in ks:
-    score = -cross_val_score(knn(k), X_train, y_train, cv=KFold(5),
-                             scoring="neg_mean_absolute_error").mean()
-    cv_mae.append(score)
-    print(f"k = {k:>2}: cross-validation MAE {score:.2f} MW")
+    scores = -cross_val_score(knn(k), X_train, y_train, cv=KFold(5),
+                              scoring="neg_mean_absolute_error")
+    cv_mae.append(scores.mean())
+    print(f"k = {k:>2}: validation (cross-validation) MAE {scores.mean():.2f} ± {scores.std():.2f} MW")
 best_k = ks[int(np.argmin(cv_mae))]
 print(f"chosen k = {best_k} (lowest cross-validation MAE)")
 
