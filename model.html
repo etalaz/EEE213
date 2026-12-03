@@ -18,8 +18,8 @@
   </nav>
 </header>
 <main>
-  <h1>Data and model: linear regression</h1>
-  <p class="lead">Method 1 applied to the combined cycle power plant data. Code: <a href="linear_regression.py">linear_regression.py</a>.</p>
+  <h1>Data and model: linear regression and k-NN</h1>
+  <p class="lead">Two methods applied to the combined cycle power plant data: linear regression (Week 09) and k-nearest neighbours (Week 10 method). Code: <a href="linear_regression.py">linear_regression.py</a> and <a href="knn.py">knn.py</a>.</p>
 
   <h2>Data</h2>
   <p>Hourly averages from a combined cycle power plant (gas and steam turbines), 2006–2011, full load only. File: <a href="ccpp.csv">ccpp.csv</a>.</p>
@@ -60,8 +60,23 @@
   </div>
   <p>Fitted four-feature model (weights in MW per unit of the feature): AT −1.992, V −0.227, AP +0.062, RH −0.161, intercept 454.98 MW. The test error of 3.66 MW is about a quarter of the baseline error. Training and test errors are close (3.62 and 3.66 MW), so there is no sign of overfitting.</p>
 
+  <h2>Week 10 method: k-nearest neighbours</h2>
+  <p>k-NN stores the 7,654 training rows. A new hour is predicted as the average PE of its k nearest training hours (Euclidean distance over AT, V, AP and RH). The four features are standardised inside a scikit-learn pipeline, so the scaler is fitted on the fitting folds during cross-validation and on the training rows for the final model.</p>
+  <p>Hyperparameter: the number of neighbours k (count), searched over 1, 2, 3, 5, 7, 10, 15, 20, 30 and 50 with 5-fold cross-validation on the training rows only (folds in file order, no shuffling, so no random seed). The lowest validation error is at k = 3. The test set was used once, at the end.</p>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Set</th><th class="num">k-NN, k = 3: MAE (MW)</th></tr>
+    <tr><td>Training</td><td class="num">1.81</td></tr>
+    <tr><td>Validation (5-fold cross-validation, mean ± sd)</td><td class="num">2.82 ± 0.04</td></tr>
+    <tr><td>Test, evaluated once</td><td class="num">2.74</td></tr>
+  </table>
+  </div>
+  <p>On the test set k-NN (2.74 MW) beats the baseline (14.72 MW) and both linear models (4.33 and 3.66 MW). The training error is lower than the test error, a sign of mild overfitting, but validation and test agree.</p>
+  <p><img src="knn_cv_curve.png" alt="Cross-validation MAE against the number of neighbours k, lowest at k equal to 3" style="max-width:100%;height:auto"></p>
+  <p><img src="knn_comparison.png" alt="Test MAE: baseline 14.72, line from AT 4.33, linear four features 3.66, k-NN 2.74 MW" style="max-width:100%;height:auto"></p>
+
   <h2>Limits</h2>
-  <p>The data were recorded at full load, so the model cannot be trusted at other loads. A straight line cannot capture curved relationships, so a more flexible method such as k-nearest neighbours can do better on the same split.</p>
+  <p>The data were recorded at full load, so neither model can be trusted at other loads. A straight line cannot capture curved relationships, which is probably why k-NN does better on the same split. k-NN partly memorises the training hours (training MAE 1.81 MW against test 2.74 MW), and its error depends on the choice of k.</p>
 </main>
 <footer>EEE213, İzmir Kâtip Çelebi University. Repository: <a href="https://github.com/etalaz/EEE213">github.com/etalaz/EEE213</a></footer>
 </body>
