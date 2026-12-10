@@ -66,6 +66,7 @@
   </div>
   <p>Result after 6 iterations (count): <strong>Vd = 0.574147 V</strong>, <strong>Id = 4.425853 mA</strong>.</p>
   <p><img src="newton_convergence.png" alt="Residual magnitude in A on a logarithmic axis against iteration count, falling from 7.6e-3 at iteration 0 to 8.7e-19 at iteration 6, crossing the 1e-10 A tolerance between iterations 4 and 5" style="max-width:100%;height:auto"></p>
+  <p><em>Figure 1. Residual |f(Vd)| in A on a logarithmic axis against iteration k (count), with the tolerance 10<sup>−10</sup> A dashed. The residual falls from 7.6×10<sup>−3</sup> A to 8.7×10<sup>−19</sup> A in 6 iterations; from iteration 3 it is roughly squared at each step (quadratic convergence).</em></p>
   <p>From iteration 3 the residual falls roughly as the square of the previous one (7.7×10<sup>−6</sup> → 6.6×10<sup>−9</sup> → 4.9×10<sup>−15</sup> A): quadratic convergence, as expected for Newton's method with a correct derivative.</p>
 
   <h2>5. Verification</h2>
