@@ -19,15 +19,7 @@ EEE213 Scientific Programming, İzmir Kâtip Çelebi University, 2026–27 Fall.
 
 - [Numerical problem](numerical.md): diode–resistor operating point with Newton–Raphson, finite-difference check and two independent checks.
 - [Model](model.md): data card, exploratory analysis, baseline, linear regression and k-NN with cross-validation, diagnostics.
-- [Presentation](presentation.md): presentation video and the Week 10 method slides.
+- [Presentation](presentation.md): presentation video.
 - [Code](code.md): run commands, files, sources and AI-use statement.
-
-## Earlier weeks
-
-Weekly lab work before the term project is on the [weekly site](../index.html) (power-plant data, not part of the project):
-
-- [Week 9–10 results](../model.html): linear regression and k-NN on the combined cycle power plant data. Code: [w09.py](../w09.py), [linear_regression.py](../linear_regression.py), [knn.py](../knn.py).
-- [Week 10 method presentation](../presentation.html): k-nearest neighbours, with the slides [knn_presentation.pptx](../knn_presentation.pptx).
-- Week 11: the [numerical problem](../numerical.html), completed for the project on the [project numerical page](numerical.md). Week 11 code: [newton_diode.py](../newton_diode.py).
 
 Repository: [github.com/etalaz/EEE213](https://github.com/etalaz/EEE213)

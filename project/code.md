@@ -30,7 +30,6 @@ python code/model.py
 | [requirements.txt](../requirements.txt) | Pinned package versions |
 | [figures/](https://github.com/etalaz/EEE213/tree/main/figures) | Figures written by the two scripts |
 
-**Earlier lab work, not part of the project:** [w09.py](../w09.py) (Week 9 lab), [linear_regression.py](../linear_regression.py), [knn.py](../knn.py), [plot_fit.py](../plot_fit.py) and [plot_neighbours.py](../plot_neighbours.py) (Week 9–10, power-plant data [ccpp.csv](../ccpp.csv)), and [newton_diode.py](../newton_diode.py) (Week 11 version of `code/numerical.py`, kept because the Week 11 report links to it). Their result pages are on the [weekly site](../index.html).
 
 ## Sources
 
