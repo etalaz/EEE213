@@ -57,7 +57,7 @@ The grid is a 4-node star with one electricity producer in the centre and three 
 
 **Baseline:** `DummyRegressor` that always predicts the training mean, 15.48 (10<sup>−3</sup> s<sup>−1</sup>).
 
-**Method (number 1): linear regression.** Predicts stab as a weighted sum of the 11 features plus an intercept. Training chooses the weights by least squares. It has no hyperparameter.
+**Method (number 1): linear regression.** Predicts stab as a weighted sum of the 11 features plus an intercept. Training chooses the weights by least squares. It has no hyperparameter. As an independent check, the script also solves the least-squares normal equations (A<sup>T</sup>A) w = A<sup>T</sup>y, a 12 × 12 linear system for the intercept and the 11 weights, with `np.linalg.solve`. All 12 coefficients agree with scikit-learn: the largest absolute difference is 8.6×10<sup>−16</sup> in each coefficient's own unit, the level of rounding error.
 
 **Comparison model: k-nearest neighbours (k-NN), the method of my Week 10 presentation.** Predicts stab as the average of the k training rows closest in the scaled feature space (Euclidean distance). Hyperparameter: the number of neighbours k (count), chosen by grid search (`GridSearchCV`) over 1, 2, 3, 5, 7, 10, 15, 20, 30, 50 and 100 with the 5-fold CV above. The lowest CV error is at **k = 10**, inside the searched range.
 

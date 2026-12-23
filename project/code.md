@@ -24,7 +24,7 @@ python code/model.py
 | File | Purpose |
 |---|---|
 | [code/numerical.py](../code/numerical.py) | Newton–Raphson for the diode operating point, finite-difference check, Lambert W and Brent checks, Figure 1 of the numerical page |
-| [code/model.py](../code/model.py) | EDA, split, dummy baseline, linear regression, k-NN grid search, results table, learning curve, residuals, permutation importance, Figures 1–5 of the model page |
+| [code/model.py](../code/model.py) | EDA, split, dummy baseline, linear regression with a normal-equation check (`np.linalg.solve`), k-NN grid search, results table, learning curve, residuals, permutation importance, Figures 1–5 of the model page |
 | [data/Data_for_UCI_named.csv](../data/Data_for_UCI_named.csv) | Project dataset, unchanged from UCI |
 | [data/README.md](https://github.com/etalaz/EEE213/blob/main/data/README.md) | Source, licence, download and checksum of each dataset |
 | [requirements.txt](../requirements.txt) | Pinned package versions |

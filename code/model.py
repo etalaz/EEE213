@@ -111,6 +111,14 @@ for c, w in zip(features, raw.coef_):
     print(f"  weight {c}: {w / U:+.3f} (10^-3 s^-1 per {units[c.rstrip('1234')]})")
 print(f"  intercept: {e3(raw.intercept_)} (10^-3 s^-1)")
 
+# Independent check: least squares from the normal equations (A^T A) w = A^T y,
+# solved with np.linalg.solve; A is the training matrix with a column of ones
+A = np.column_stack([np.ones(len(X_train)), X_train.to_numpy()])
+w = np.linalg.solve(A.T @ A, A.T @ y_train.to_numpy())
+diff = np.abs(w - np.concatenate([[raw.intercept_], raw.coef_])).max()
+print(f"  normal equations with np.linalg.solve: {A.T.shape[0]} x {A.T.shape[0]} system (count), "
+      f"intercept {e3(w[0])} (10^-3 s^-1), max |difference| from scikit-learn {diff:.1e}")
+
 # ---------- 5. Comparison model: k-NN with grid search ----------
 print("\n=== 5. k-NN, k chosen by grid search with 5-fold CV ===")
 knn_pipe = make_pipeline(StandardScaler(), KNeighborsRegressor())
