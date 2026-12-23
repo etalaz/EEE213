@@ -16,7 +16,7 @@ The video walks through this site in the order of the defence: the numerical pro
 
 Slides: [knn_presentation.pptx](knn_presentation.pptx) (6 slides, speaker notes included).
 
-These slides were made for the Week 10 method presentation and use the Week 9 power-plant data, not the project dataset. Their numbers come from [knn.py](knn.py), which reads [ccpp.csv](ccpp.csv) (P. Tüfekci and H. Kaya, "Combined Cycle Power Plant," UCI Machine Learning Repository, 2014, [doi:10.24432/C5002N](https://doi.org/10.24432/C5002N), CC BY 4.0). The same method is applied to the project data on the [model page](model.md).
+These slides were made for the Week 10 method presentation and use the Week 9 power-plant data, not the project dataset. Their numbers come from [knn.py](knn.py), which reads [ccpp.csv](ccpp.csv) (P. Tüfekci and H. Kaya, "Combined Cycle Power Plant," UCI Machine Learning Repository, 2014, [doi:10.24432/C5002N](https://doi.org/10.24432/C5002N), CC BY 4.0). The same method is applied to the project data on the [model page](model.md). The original Week 10 presentation page, with its results and figures, is archived [here](archive/week10_presentation.html).
 
 ## Sources for the method
 
