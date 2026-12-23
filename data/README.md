@@ -1,32 +1,25 @@
-# Data: combined cycle power plant
+# Data
 
-The data file is `ccpp.csv` in the repository root, next to the scripts that read it.
+## Project dataset: Electrical Grid Stability Simulated Data
 
-## Source and licence
-
-P. Tüfekci and H. Kaya, "Combined Cycle Power Plant," UCI Machine Learning Repository, 2014, doi:10.24432/C5002N.
-Licence: CC BY 4.0. Downloaded from the EEE213 Week 09 lesson page.
-
-## Contents
-
-Hourly averages from a combined cycle power plant (gas and steam turbines), 2006–2011, full load only.
-9,568 rows (count), 5 columns, one header line.
+| Item | Value |
+|---|---|
+| File | `data/Data_for_UCI_named.csv` (10,000 rows, 14 columns, one header line, comma-separated) |
+| Source | V. Arzamasov, "Electrical Grid Stability Simulated Data," UCI Machine Learning Repository, 2018, doi:10.24432/C5PG66 |
+| Page | https://archive.ics.uci.edu/dataset/471/electrical+grid+stability+simulated+data |
+| Download | https://archive.ics.uci.edu/static/public/471/electrical+grid+stability+simulated+data.zip, downloaded 22 December 2026 |
+| Licence | Creative Commons Attribution 4.0 International (CC BY 4.0) |
+| Changes | None: the CSV from the zip file is stored unchanged |
+| SHA-256 | `7afc3154fed9cd65258b3403b60381fe6b0d832bf817a1ea4866395d05a84a83` |
 
 | Column | Quantity | Unit |
 |---|---|---|
-| AT | Ambient air temperature | °C |
-| V | Steam-turbine exhaust vacuum | cm Hg |
-| AP | Ambient air pressure | mbar |
-| RH | Relative humidity | % |
-| PE | Net electrical energy output (target) | MW |
+| tau1–tau4 | Reaction time of each participant (1 = producer) | s |
+| p1–p4 | Nominal power, produced (+) or consumed (−) | s<sup>−2</sup> |
+| g1–g4 | Coefficient proportional to price elasticity | s<sup>−1</sup> |
+| stab | Largest real part of the characteristic roots; > 0 means unstable (target) | s<sup>−1</sup> |
+| stabf | Label "stable" or "unstable" (not used: it is the sign of stab) | – |
 
-## Checks (from `w09.py`)
+## Week 9 lab dataset (not part of the project)
 
-- Missing values: 0 (count).
-- Exact duplicate rows: 41 (count). Decision: kept.
-- Ranges: AT 1.81–37.11 °C, V 25.36–81.56 cm Hg, AP 992.89–1033.30 mbar, RH 25.56–100.16 %, PE 420.26–495.76 MW.
-  RH slightly above 100 % is treated as a small measurement error.
-
-## Split
-
-Training set: the first 7,654 rows. Test set: the last 1,914 rows (counts). No shuffling.
+`ccpp.csv` in the repository root: P. Tüfekci and H. Kaya, "Combined Cycle Power Plant," UCI Machine Learning Repository, 2014, doi:10.24432/C5002N. CC BY 4.0. Downloaded from the EEE213 Week 9 lesson page. Used only by the Week 9–10 lab scripts and the Week 10 slides.
