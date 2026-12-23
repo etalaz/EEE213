@@ -33,12 +33,17 @@ python code/model.py
 
 ## Sources
 
-- V. Arzamasov, "Electrical Grid Stability Simulated Data," UCI Machine Learning Repository, 2018, [doi:10.24432/C5PG66](https://doi.org/10.24432/C5PG66). Licence: CC BY 4.0.
-- B. Schäfer et al., "Taming instabilities in power grid networks by decentralized control," *Eur. Phys. J. Spec. Top.*, vol. 225, no. 3, pp. 569–582, 2016.
-- T. Hastie, R. Tibshirani, and J. Friedman, *The Elements of Statistical Learning*, 2nd ed. New York, NY, USA: Springer, 2009, ch. 7 and 13.
-- scikit-learn developers, scikit-learn user guide: pipelines, cross-validation, grid search, learning curves, permutation importance. [Online]. Available: <https://scikit-learn.org/stable/user_guide.html>
-- SciPy documentation: `scipy.optimize.brentq` and `scipy.special.lambertw`. [Online]. Available: <https://docs.scipy.org/doc/scipy/>
-- EEE213 lecture notes, Weeks 6, 7 and 9–14, Dr. İsmail Akdağ, İzmir Kâtip Çelebi University.
+\[1\] V. Arzamasov, "Electrical Grid Stability Simulated Data," UCI Machine Learning Repository, 2018, [doi:10.24432/C5PG66](https://doi.org/10.24432/C5PG66). Licence: CC BY 4.0.
+
+\[2\] B. Schäfer et al., "Taming instabilities in power grid networks by decentralized control," *Eur. Phys. J. Spec. Top.*, vol. 225, no. 3, pp. 569–582, 2016.
+
+\[3\] T. Hastie, R. Tibshirani, and J. Friedman, *The Elements of Statistical Learning*, 2nd ed. New York, NY, USA: Springer, 2009, ch. 7 and 13.
+
+\[4\] scikit-learn developers, scikit-learn user guide: pipelines, cross-validation, grid search, learning curves, permutation importance. [Online]. Available: <https://scikit-learn.org/stable/user_guide.html>
+
+\[5\] SciPy documentation: `scipy.optimize.brentq` and `scipy.special.lambertw`. [Online]. Available: <https://docs.scipy.org/doc/scipy/>
+
+\[6\] EEE213 lecture notes, Weeks 6, 7 and 9–14, Dr. İsmail Akdağ, İzmir Kâtip Çelebi University.
 
 ## AI-use statement
 
