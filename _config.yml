@@ -1,5 +1,9 @@
-title: EEE213 Term Project
-description: Diode operating point with Newton–Raphson and smart-grid stability with linear regression and k-NN
-theme: jekyll-theme-primer
+title: EEE213
+description: EEE213 Scientific Programming, weekly labs and term project
 exclude:
   - eee213-site
+defaults:
+  - scope:
+      path: "project"
+    values:
+      layout: project

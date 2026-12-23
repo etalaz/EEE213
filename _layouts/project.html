@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }}</title>
+<link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+<style>
+  main img { max-width: 100%; height: auto; }
+  main table { display: block; overflow-x: auto; }
+  main em { color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <p class="site-title">EEE213 Scientific Programming · Term project</p>
+  <nav>
+    {% assign here = page.url | split: "/" | last %}
+    <a href="{{ '/project/' | relative_url }}"{% if page.url == "/project/" %} aria-current="page"{% endif %}>Project home</a>
+    <a href="{{ '/project/numerical.html' | relative_url }}"{% if here == "numerical.html" %} aria-current="page"{% endif %}>Numerical problem</a>
+    <a href="{{ '/project/model.html' | relative_url }}"{% if here == "model.html" %} aria-current="page"{% endif %}>Model</a>
+    <a href="{{ '/project/presentation.html' | relative_url }}"{% if here == "presentation.html" %} aria-current="page"{% endif %}>Presentation</a>
+    <a href="{{ '/project/code.html' | relative_url }}"{% if here == "code.html" %} aria-current="page"{% endif %}>Code</a>
+    <a href="{{ '/' | relative_url }}">Weekly site</a>
+  </nav>
+</header>
+<main>
+{{ content }}
+</main>
+<footer>EEE213, İzmir Kâtip Çelebi University. Repository: <a href="https://github.com/etalaz/EEE213">github.com/etalaz/EEE213</a></footer>
+</body>
+</html>
